@@ -46,6 +46,8 @@ const RAW_PIPE_ENDPOINTS = new Set([
   '/assessment/v1/file/upload',
   // Video lesson files (up to 500MB) — LMS validates type and size itself
   '/lms-service/v1/media/upload-video',
+  // Image block files (up to 10MB) — LMS validates type and size and returns its own 400s
+  '/lms-service/v1/media/upload-image',
 ]);
 
 // Files the LMS stores on local disk and serves statically. Opened from <img>, <iframe>
