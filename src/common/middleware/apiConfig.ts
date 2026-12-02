@@ -85,6 +85,10 @@ const rolesGroup = {
   ],
   superadmin_student: ['admin', 'student', 'observer', 'trainer', 'cfl', 'arm'],
   swadhaar_admin: ['admin'],
+  // Swadhaar roles that may create users. Used for reads the create-user form needs
+  // (org and branch lists) and for resending the welcome email. Add the Swadhaar admin
+  // types here (e.g. user_admin) once they are seeded (plan Task 9).
+  user_creators: ['admin'],
 
 };
 // Permission codes now live in the canonical registry so `apiConfig.ts` and the
@@ -551,6 +555,18 @@ export const apiList = {
   }),
   // Video lesson file upload — same access as /media/upload; streamed raw (RAW_PIPE_ENDPOINTS)
   '/lms-service/v1/media/upload-video': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin,
+      PRIVILEGE_CHECK: [
+        ...privilegeGroup.lms.create,
+        ...privilegeCatalog.modulemgmt.modules.edit,
+        ...privilegeCatalog.alumni.pathway.edit,
+      ],
+    },
+  }),
+  // Image block lesson upload (jpeg/png/webp/gif, up to 10MB) — same access as /media/upload;
+  // streamed raw (RAW_PIPE_ENDPOINTS), LMS validates type and size itself
+  '/lms-service/v1/media/upload-image': createRouteObject({
     post: {
       ROLE_CHECK: rolesGroup.superadmin,
       PRIVILEGE_CHECK: [
@@ -1856,6 +1872,10 @@ export const apiList = {
       ),
     },
   }),
+  // Task 30: re-send the welcome email to a user. No body. Same roles that may create users.
+  '/user/v1/resend-welcome/:userId': createRouteObject({
+    post: { ROLE_CHECK: rolesGroup.user_creators },
+  }),
   '/user/v1/delete/:userId': createRouteObject({
     delete: {
       PRIVILEGE_CHECK: privilegeGroup.users.delete,
@@ -2329,10 +2349,12 @@ export const apiList = {
       ROLE_CHECK: rolesGroup.superadmin_regional_admin,
     },
   }),
-    // Org Management and Branch Management (user service src/masters). Admin role only.
+  // Org Management and Branch Management (user service src/masters). Create/update: Admin
+  // role only. The four list routes are also open to the roles that create users, because
+  // the create-user form and bulk upload pick the organisation and branch from them.
   // No delete routes: orgs and branches are deactivated through update.
   '/user/v1/masters/organisation/list': createRouteObject({
-    post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+    post: { ROLE_CHECK: rolesGroup.user_creators },
   }),
   '/user/v1/masters/organisation/create': createRouteObject({
     post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
@@ -2341,13 +2363,13 @@ export const apiList = {
     patch: { ROLE_CHECK: rolesGroup.swadhaar_admin },
   }),
   '/user/v1/masters/state/list': createRouteObject({
-    post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+    post: { ROLE_CHECK: rolesGroup.user_creators },
   }),
   '/user/v1/masters/district/list': createRouteObject({
-    post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+    post: { ROLE_CHECK: rolesGroup.user_creators },
   }),
   '/user/v1/masters/branch/list': createRouteObject({
-    post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+    post: { ROLE_CHECK: rolesGroup.user_creators },
   }),
   '/user/v1/masters/branch/create': createRouteObject({
     post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
