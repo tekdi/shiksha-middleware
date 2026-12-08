@@ -2383,6 +2383,18 @@ export const apiList = {
       ROLE_CHECK: rolesGroup.superadmin_regional_admin,
     },
   }),
+    // Role Management (user service src/masters/role.*). Create/update: Admin role only. The list is also open
+  // to the roles that create users, because the create-user form and bulk upload pick the role from it.
+  // No delete route: roles are deactivated through update.
+  '/user/v1/masters/role/list': createRouteObject({
+    post: { ROLE_CHECK: rolesGroup.user_creators },
+  }),
+  '/user/v1/masters/role/create': createRouteObject({
+    post: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+  }),
+  '/user/v1/masters/role/update/:id': createRouteObject({
+    patch: { ROLE_CHECK: rolesGroup.swadhaar_admin },
+  }),
   // add create first
   '/user/v1/rbac/privileges/create': createRouteObject({
     post: {

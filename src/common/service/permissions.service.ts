@@ -6,7 +6,20 @@ import { Cache } from 'cache-manager';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { ConfigService } from '@nestjs/config';
 import { MiddlewareLogger } from '../loggers/logger.service';
-
+/** The role code every organisation role also counts as in the route role lists (apiConfig rolesGroup). */
+const ORGANISATION_ROLE_ALIAS = 'student';
+/** Roles that are never given the alias, whatever their role type column says. */
+const ORGANISATION_ROLE_ALIAS_EXCLUDED = [
+  'admin',
+  'regional_admin',
+  'alp_program_admin',
+  'finance_admin',
+  'reporting_admin',
+  'elp_program_admin',
+  'outreach_admin',
+  'tech_admin',
+  'super_admin',
+];
 @Injectable()
 export class PermissionsService {
   constructor(
@@ -20,7 +33,7 @@ export class PermissionsService {
   async getUserPrivilegesAndRoles(userId: string, tenantId: string) {
     const query = `SELECT "UserRolesMapping"."userId", "UserRolesMapping"."roleId", "UserRolesMapping"."tenantId" AS tenant_id,
                   "RolePrivilegesMapping"."privilegeId", "Privileges"."name" AS privilege_name, "Privileges"."code" AS privilege_code,
-                  "Roles"."code" AS Role_code, "Roles"."name" AS Role_name
+                 "Roles"."code" AS Role_code, "Roles"."name" AS Role_name, "Roles"."roleType" AS role_type
                   FROM "UserRolesMapping"
                   LEFT JOIN "RolePrivilegesMapping" ON "RolePrivilegesMapping"."roleId"="UserRolesMapping"."roleId"
                   LEFT JOIN "Privileges" ON "Privileges"."privilegeId" = "RolePrivilegesMapping"."privilegeId"
@@ -46,11 +59,22 @@ export class PermissionsService {
       {},
     );
     let rolesPerTenant = [];
-    rolesPerTenant = result.reduce((acc, { role_code, tenant_id }) => {
+   rolesPerTenant = result.reduce((acc, { role_code, role_type, tenant_id }) => {
       if (acc[tenant_id]) {
         if (!acc[tenant_id].includes(role_code)) acc[tenant_id].push(role_code);
       } else {
         acc[tenant_id] = [role_code];
+      }
+        // Role Management lets the client add organisation roles. The route role lists (apiConfig rolesGroup)
+      // name learner access by 'student' beside trainer / cfl / arm, so a user's organisation role also counts
+      // as 'student'; a role added later then needs no change to those lists. Admin-type roles are left out
+      // here, because the column defaults to 'organisation' for roles created before it existed.
+      if (
+        role_type === 'organisation' &&
+        !ORGANISATION_ROLE_ALIAS_EXCLUDED.includes(role_code) &&
+        !acc[tenant_id].includes(ORGANISATION_ROLE_ALIAS)
+      ) {
+        acc[tenant_id].push(ORGANISATION_ROLE_ALIAS);
       }
       return acc;
     }, {});
