@@ -11,6 +11,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { UserRolesMapping } from './common/entities/UserRoleMapping.entity';
 import { UserTenantMapping } from './common/entities/UserTenantMapping.entity';
 import { PermissionsService } from './common/service/permissions.service';
+import { SupportSessionService } from './common/service/support-session.service';
 import { GatewayService } from './middleware/gateway.service';
 import { MiddlewareLoggerModule } from './common/loggers/logger.module';
 import { DataValidationService } from './common/service/dataValidation.service';
@@ -48,6 +49,7 @@ import { RbacCacheController } from './common/rbac/rbac-cache.controller';
     MiddlewareServices,
     JwtStrategy,
     PermissionsService,
+    SupportSessionService,
     GatewayService,
     DataValidationService,
     HealthService,

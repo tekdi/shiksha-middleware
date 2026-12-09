@@ -2395,6 +2395,27 @@ export const apiList = {
   '/user/v1/masters/role/update/:id': createRouteObject({
     patch: { ROLE_CHECK: rolesGroup.swadhaar_admin },
   }),
+   // Support sign-in ("login as user", user service src/support). Start, list, actions and end: Admin only (the service
+  // also needs the support.access privilege). The signed-in support user ends their own session with end-current.
+  // redeem is public: the one-time handoff code is the credential.
+  '/user/v1/support/sessions/start': createRouteObject({
+    post: { ROLE_CHECK: ['admin', 'super_admin'] },
+  }),
+  '/user/v1/support/sessions/list': createRouteObject({
+    post: { ROLE_CHECK: ['admin', 'super_admin'] },
+  }),
+  '/user/v1/support/sessions/:id/actions': createRouteObject({
+    get: { ROLE_CHECK: ['admin', 'super_admin'] },
+  }),
+  '/user/v1/support/sessions/:id/end': createRouteObject({
+    post: { ROLE_CHECK: ['admin', 'super_admin'] },
+  }),
+  '/user/v1/support/sessions/end-current': createRouteObject({
+    post: { ROLE_CHECK: rolesGroup.superadmin_regional_admin_student },
+  }),
+  '/user/v1/support/sessions/redeem': createRouteObject({
+    post: {},
+  }),
   // add create first
   '/user/v1/rbac/privileges/create': createRouteObject({
     post: {

@@ -22,6 +22,7 @@ import { Reflector } from '@nestjs/core';
 import { GatewayService } from 'src/middleware/gateway.service';
 import { MiddlewareLogger } from '../loggers/logger.service';
 import { PermissionsService } from '../service/permissions.service';
+import { SupportSessionService } from '../service/support-session.service';
 import APIResponse from 'src/common/response/response';
 import { ConfigService } from '@nestjs/config';
 import { DataValidationService } from '../service/dataValidation.service';
@@ -70,6 +71,7 @@ export class MiddlewareServices {
     private permissionService: PermissionsService,
     private configService: ConfigService,
     private dataValidationService: DataValidationService,
+    private supportSessions: SupportSessionService,
   ) { }
 
   async use(req: Request, res: Response, next: NextFunction) {
@@ -116,6 +118,8 @@ export class MiddlewareServices {
             tenantId,
           );
         }
+          // A token of a support session (login as user) is read only, time limited and logged
+        await this.supportSessions.enforce((req as any).tokenSid, req.method, reqUrl);
       }
       //check for academic year
       if (apiListForAcademicYear.includes(reqUrl)) {

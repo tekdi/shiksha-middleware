@@ -33,7 +33,8 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       throw new BadRequestException('Tenant id not found');
     }
     request.userId = payload.sub;
-
+ // The Keycloak session of this token: a support session is recognised by it (SupportSessionService)
+    request.tokenSid = payload.sid || payload.session_state;
     // Uses the shared tenant-scoped loader, so this call warms exactly the
     // cache entry that PRIVILEGE_CHECK / ROLE_CHECK will read later in the
     // same request.
