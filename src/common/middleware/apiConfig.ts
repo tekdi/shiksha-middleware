@@ -3551,6 +3551,7 @@ export const publicAPI = [
   '/user/v1/password-reset-otp',
   '/user/v1/forgot-password',
   '/user/v1/send-otp',
+  '/user/v1/support/sessions/redeem', // one-time handoff code is the credential; see the support routes above
   '/user/v1/verify-otp',
   '/questionset/v5/private/read/:identifier',
   '/user/v1/form/read',
