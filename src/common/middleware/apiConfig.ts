@@ -197,6 +197,20 @@ export const apiList = {
     post: {
     },
   }),
+  //donor master
+  '/prathamservice/v1/donor/create': createRouteObject({
+    post: {},
+  }),
+  '/prathamservice/v1/donor/update': createRouteObject({
+    patch: {},
+  }),
+  '/prathamservice/v1/donor/search': createRouteObject({
+    post: {},
+  }),
+  '/prathamservice/v1/donor/:donorId': createRouteObject({
+    get: {},
+    delete: {},
+  }),
   //user-service
   '/user/v1/auth': createRouteObject(common_public_get),
   //Need confirmation in to self registration
@@ -1712,6 +1726,10 @@ export const publicAPI = [
   '/prathamservice/v1/placement-property/update',
   '/prathamservice/v1/placement-property/status',
   '/prathamservice/v1/placement-property/search',
+  '/prathamservice/v1/donor/create',
+  '/prathamservice/v1/donor/update',
+  '/prathamservice/v1/donor/search',
+  '/prathamservice/v1/donor/:donorId',
   '/prathamservice/v1/import-user',
   '/user/v1/fields/options/delete/:identifier',
   '/user/v1/check',
