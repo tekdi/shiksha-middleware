@@ -204,12 +204,14 @@ export const apiList = {
   '/prathamservice/v1/donor/update': createRouteObject({
     patch: {},
   }),
+  '/prathamservice/v1/donor/status': createRouteObject({
+    patch: {},
+  }),
   '/prathamservice/v1/donor/search': createRouteObject({
     post: {},
   }),
   '/prathamservice/v1/donor/:donorId': createRouteObject({
     get: {},
-    delete: {},
   }),
   //user-service
   '/user/v1/auth': createRouteObject(common_public_get),
@@ -1728,6 +1730,7 @@ export const publicAPI = [
   '/prathamservice/v1/placement-property/search',
   '/prathamservice/v1/donor/create',
   '/prathamservice/v1/donor/update',
+  '/prathamservice/v1/donor/status',
   '/prathamservice/v1/donor/search',
   '/prathamservice/v1/donor/:donorId',
   '/prathamservice/v1/import-user',
