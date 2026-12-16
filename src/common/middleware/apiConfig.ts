@@ -1484,6 +1484,19 @@ export const apiList = {
       ROLE_CHECK: rolesGroup.superadmin_regional_admin,
     },
   }),
+  // Short-lived download link for an export job's file (private S3 bucket).
+  // Same access as the export history list that shows the Download button.
+  '/aspirespecific/export/jobs/:export_job_id/download-url': createRouteObject({
+    get: {
+      PRIVILEGE_CHECK: [
+        ...privilegeCatalog.report.participant_exporthistory.view,
+        ...privilegeCatalog.report.alumni_exporthistory.view,
+        ...privilegeCatalog.referral.exporthistory.view,
+        ...privilegeCatalog.connect.exporthistory.view,
+      ],
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
   '/aspirespecific/export/event': createRouteObject({
     post: {
       PRIVILEGE_CHECK: [
