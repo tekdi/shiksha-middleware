@@ -16,6 +16,11 @@ import { ExecutionContextHost } from '@nestjs/core/helpers/execution-context-hos
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
 import { Reflector } from '@nestjs/core';
 import { GatewayService } from 'src/middleware/gateway.service';
+import {
+  FRAMEWORK_READ_ROUTE,
+  removeHiddenTerm,
+  shouldHideEmployeeTraining,
+} from './frameworkResponseFilter';
 import { MiddlewareLogger } from '../loggers/logger.service';
 import { PermissionsService } from '../service/permissions.service';
 import APIResponse from 'src/common/response/response';
@@ -61,6 +66,7 @@ export class MiddlewareServices {
         // custom jwt.strategy will get executed
         await guard.canActivate(context);
       }
+
       //check for academic year
       if (apiListForAcademicYear.includes(reqUrl)) {
         if (!req.headers['academicyearid']) {
@@ -161,6 +167,12 @@ export class MiddlewareServices {
         apiList[reqUrl].changeResponse,
         res,
         req.ip,
+        // framework read: hide Employee Training for every tenant but the allowed one
+        req.method.toLowerCase() === 'get' &&
+          reqUrl === FRAMEWORK_READ_ROUTE &&
+          shouldHideEmployeeTraining(req.headers['tenantid'] as string)
+          ? removeHiddenTerm
+          : undefined,
       );
     }
   }

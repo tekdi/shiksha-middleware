@@ -34,6 +34,7 @@ export class GatewayService {
     changeResponse: boolean,
     res: Response,
     clientIp?: string,
+    transformResponse?: (data: any) => any,
   ) {
     let newheaders = {
       tenantId: oheaders['tenantid'],
@@ -76,8 +77,20 @@ export class GatewayService {
         `[GatewayService] Outbound response: status=${response.status} for ${method?.toUpperCase()} ${url}`,
       );
       res.status(response.status);
-      res.locals.responseBody = response.data;
-      res.json(response.data);
+      let responseData = response.data;
+      if (transformResponse) {
+        try {
+          responseData = transformResponse(response.data);
+        } catch (transformError) {
+          // never break the API because of the optional filter; send the original
+          this.middlewareLogger.error(
+            `[GatewayService] Response transform failed for ${method?.toUpperCase()} ${url}`,
+            transformError.message,
+          );
+        }
+      }
+      res.locals.responseBody = responseData;
+      res.json(responseData);
     } catch (error) {
       if (error.response) {
         this.middlewareLogger.error(
