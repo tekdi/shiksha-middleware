@@ -1064,6 +1064,29 @@ export const apiList = {
       ROLE_CHECK: rolesGroup.superadmin_regional_admin,
     },
   }),
+  // DevRev sync admin APIs (user-service src/devrev-sync). The user service
+  // also requires a JWT on each. cron/retry-failed is called by the external
+  // scheduler, which must send an admin token and tenantid.
+  '/user/v1/devrev-sync/backfill': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/resync': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/status': createRouteObject({
+    get: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/cron/retry-failed': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
   // Aspire Connect (user-service src/connect). Membership (joined / suspended)
   // is checked by the user service; admin routes are re-checked there too.
   '/user/v1/connect/me': createRouteObject({
