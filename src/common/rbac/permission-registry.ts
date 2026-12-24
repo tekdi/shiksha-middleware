@@ -155,6 +155,9 @@ export const CATALOG_PRIVILEGE_CODES = [
   'connect.masterdata.view',
   'connect.masterdata.edit',
   'tools.s3download.view',
+  // RCT study surveys (admin app: RCT Study > RCT Surveys)
+  'rct.survey.view',
+  'rct.survey.edit',
 ] as const;
 
 /**
