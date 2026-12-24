@@ -649,6 +649,55 @@ export const apiList = {
     },
   }),
 
+  // DevRev sync admin APIs (lms-service src/devrev-sync). The LMS has no guard
+  // on these, so this role check is their only access control. cron/retry-failed
+  // is called by the external scheduler, which must send an admin token and tenantid.
+  '/lms-service/v1/devrev-sync/backfill': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/lms-service/v1/devrev-sync/resync': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/lms-service/v1/devrev-sync/status': createRouteObject({
+    get: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/lms-service/v1/devrev-sync/cron/retry-failed': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+
+  // DevRev sync admin APIs (assessment-service src/modules/devrev-sync). The
+  // assessment service has no guard on these, so this role check is their only
+  // access control. cron/retry-failed is called by the external scheduler,
+  // which must send an admin token and tenantid.
+  '/assessment/v1/devrev-sync/backfill': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/assessment/v1/devrev-sync/resync': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/assessment/v1/devrev-sync/status': createRouteObject({
+    get: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/assessment/v1/devrev-sync/cron/retry-failed': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+
   //Tenant-Level Configuration
   '/user/v1/tenant/:tenantId/configs': createRouteObject({
     get: {
@@ -1077,6 +1126,29 @@ export const apiList = {
       PRIVILEGE_CHECK: [
         ...privilegeCatalog.referral.tracking.edit,
       ],
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  // DevRev sync admin APIs (user-service src/devrev-sync). The user service
+  // also requires a JWT on each. cron/retry-failed is called by the external
+  // scheduler, which must send an admin token and tenantid.
+  '/user/v1/devrev-sync/backfill': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/resync': createRouteObject({
+    post: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/status': createRouteObject({
+    get: {
+      ROLE_CHECK: rolesGroup.superadmin_regional_admin,
+    },
+  }),
+  '/user/v1/devrev-sync/cron/retry-failed': createRouteObject({
+    post: {
       ROLE_CHECK: rolesGroup.superadmin_regional_admin,
     },
   }),
